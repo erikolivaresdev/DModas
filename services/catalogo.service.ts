@@ -120,3 +120,33 @@ export async function getProductBySlug(slug: string): Promise<Product | null> {
 
   return data as Product;
 }
+
+export async function getRelatedProducts(
+  categoryId: string | number,
+  excludeId: string | number,
+  limit = 3,
+): Promise<Product[]> {
+  const supabase = await createClient();
+
+  const { data } = await supabase
+    .from("products")
+    .select("*")
+    .eq("is_visible", true)
+    .eq("category_id", categoryId)
+    .neq("id", excludeId)
+    .limit(limit);
+
+  return (data ?? []) as Product[];
+}
+
+export async function getCategoryById(id: string | number): Promise<Category | null> {
+  const supabase = await createClient();
+
+  const { data } = await supabase
+    .from("categories")
+    .select("*")
+    .eq("id", id)
+    .single();
+
+  return data as Category | null;
+}

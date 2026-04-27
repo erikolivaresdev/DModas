@@ -9,45 +9,29 @@ export default function Footer() {
   if (pathname.startsWith("/admin")) return null;
 
   return (
-    <footer className="mt-auto border-t border-rose-100/80 bg-white/70 px-6 py-16">
+    <footer className="mt-auto border-t border-warm/8 bg-cream px-6 py-16 md:px-16 lg:px-20">
       <div className="mx-auto max-w-5xl">
 
-        {/* ── Columnas ── */}
         <div className="mb-12 grid gap-10 sm:grid-cols-3">
 
-          {/* Marca */}
+          {/* Brand */}
           <div>
-            <div className="mb-1 flex items-center gap-2">
-              <svg
-                width="10"
-                height="10"
-                viewBox="0 0 20 20"
-                fill="currentColor"
-                className="shrink-0 text-rose-300"
-                aria-hidden
-              >
-                <path d="M10 0 L13 7 L20 10 L13 13 L10 20 L7 13 L0 10 L7 7 Z" />
-              </svg>
-              <p className="font-display text-[1.3rem] font-light italic text-stone-900">
-                D&apos;Modas
-              </p>
+            <div className="font-display mb-1 text-[24px] font-medium text-warm">
+              D&apos;Modas
             </div>
-            <p className="mb-4 pl-4 text-[9px] font-semibold uppercase tracking-[0.22em] text-rose-400">
+            <div className="mb-4 text-[9px] font-semibold uppercase tracking-[0.18em] text-muted-rose">
               J&amp;Y Cosmetics
-            </p>
-            <p className="text-sm leading-relaxed text-stone-500">
+            </div>
+            <p className="text-[13px] leading-relaxed text-warm-light">
               Belleza y cuidado personal al alcance de todas.
             </p>
           </div>
 
-          {/* Navegación */}
+          {/* Nav */}
           <div>
-            <div className="mb-5 flex items-center gap-3">
-              <span className="h-px w-4 shrink-0 bg-rose-200" aria-hidden />
-              <p className="text-[10px] font-semibold uppercase tracking-[0.22em] text-rose-500">
-                Navegar
-              </p>
-            </div>
+            <p className="mb-4 text-[11px] font-semibold uppercase tracking-[0.12em] text-muted-rose">
+              Navegar
+            </p>
             <nav className="flex flex-col gap-2.5">
               {[
                 { href: "/", label: "Inicio" },
@@ -57,31 +41,25 @@ export default function Footer() {
                 <Link
                   key={href}
                   href={href}
-                  className="group inline-flex items-center gap-2 text-sm text-stone-500 transition-colors hover:text-rose-700"
+                  className="group inline-flex items-center gap-2 text-[14px] text-warm-light transition-colors hover:text-accent"
                 >
-                  <span
-                    className="h-px w-3 shrink-0 bg-rose-200 transition-all duration-200 group-hover:w-4 group-hover:bg-rose-400"
-                    aria-hidden
-                  />
+                  <span className="h-px w-3 shrink-0 bg-muted-rose/50 transition-all duration-200 group-hover:w-4 group-hover:bg-accent" />
                   {label}
                 </Link>
               ))}
             </nav>
           </div>
 
-          {/* Redes */}
+          {/* Social */}
           <div>
-            <div className="mb-5 flex items-center gap-3">
-              <span className="h-px w-4 shrink-0 bg-rose-200" aria-hidden />
-              <p className="text-[10px] font-semibold uppercase tracking-[0.22em] text-rose-500">
-                Síguenos
-              </p>
-            </div>
+            <p className="mb-4 text-[11px] font-semibold uppercase tracking-[0.12em] text-muted-rose">
+              Síguenos
+            </p>
             <a
               href="https://instagram.com/d.modas_j.y"
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex items-center gap-2.5 rounded-full border border-rose-100 bg-rose-50/60 px-4 py-2 text-sm text-stone-600 transition-all duration-200 hover:border-rose-200 hover:bg-rose-50 hover:text-rose-700"
+              className="inline-flex items-center gap-2.5 rounded-full border border-blush bg-blush/60 px-4 py-2 text-[14px] text-warm-light transition-all duration-200 hover:border-accent/30 hover:text-accent"
             >
               <svg
                 xmlns="http://www.w3.org/2000/svg"
@@ -104,16 +82,12 @@ export default function Footer() {
 
         </div>
 
-        {/* ── Copyright ── */}
+        {/* Copyright */}
         <div className="relative pt-8">
-          <div className="absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-rose-200/60 to-transparent" />
-          <div className="flex items-center justify-center gap-5">
-            <span className="h-px w-8 bg-rose-100" aria-hidden />
-            <p className="text-xs text-stone-400">
-              © {new Date().getFullYear()} D&apos;Modas J&amp;Y Cosmetics
-            </p>
-            <span className="h-px w-8 bg-rose-100" aria-hidden />
-          </div>
+          <div className="absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-accent/20 to-transparent" />
+          <p className="text-center text-[12px] text-muted-rose">
+            © {new Date().getFullYear()} D&apos;Modas J&amp;Y Cosmetics
+          </p>
         </div>
 
       </div>

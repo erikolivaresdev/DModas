@@ -17,20 +17,28 @@ export default function AdminLoginPage() {
     setErrorMessage("");
     setIsSubmitting(true);
 
-    const { error } = await supabase.auth.signInWithPassword({
+    console.log("LOGIN START");
+    console.log("LOGIN EMAIL:", email.trim());
+
+    const { data, error } = await supabase.auth.signInWithPassword({
       email: email.trim(),
       password,
     });
 
     if (error) {
+      console.error("LOGIN ERROR:", error);
       setErrorMessage("No se pudo iniciar sesión. Revisa el email y la contraseña.");
       setIsSubmitting(false);
       return;
     }
 
+    console.log("LOGIN SUCCESS:", data);
+
     const { data: userData, error: userError } = await supabase.auth.getUser();
     console.log("USER AFTER LOGIN:", userData, userError);
 
+    console.log("LOGIN REDIRECT: calling router.refresh() then router.push(/admin)");
+    router.refresh();
     router.push("/admin");
   }
 

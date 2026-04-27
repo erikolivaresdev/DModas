@@ -26,19 +26,10 @@ export default function ProductImage({ src, alt }: Props) {
 
 function Placeholder() {
   return (
-    <div className="flex h-full w-full flex-col items-center justify-center gap-3 bg-gradient-to-br from-rose-50 via-white to-pink-50">
-      <svg
-        xmlns="http://www.w3.org/2000/svg"
-        viewBox="0 0 32 32"
-        className="h-8 w-8 text-rose-200"
-        fill="currentColor"
-        aria-hidden="true"
-      >
-        <path d="M16 0 L17.6 14.4 L32 16 L17.6 17.6 L16 32 L14.4 17.6 L0 16 L14.4 14.4 Z" />
-        <circle cx="16" cy="16" r="2.5" fill="white" />
-      </svg>
-      <span className="text-[10px] font-semibold uppercase tracking-[0.18em] text-rose-300">
-        Sin imagen
+    <div className="flex h-full w-full flex-col items-center justify-center gap-3">
+      <span className="text-[2.5rem] text-muted-rose/50">✦</span>
+      <span className="font-mono text-[10px] tracking-[0.05em] text-muted-rose/60">
+        imagen del producto
       </span>
     </div>
   );
